@@ -28,9 +28,23 @@ function createWindow() {
 
   // The application is designed to work offline. Prevent accidental navigation away.
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://') || url.startsWith('http://')) shell.openExternal(url);
-    return { action: 'deny' };
-  });
+
+  if (
+    url === 'about:blank' ||
+    url.startsWith('file://') ||
+    url.startsWith('data:') ||
+    url.startsWith('blob:')
+  ) {
+    return { action: 'allow' };
+  }
+
+  if (url.startsWith('https://') || url.startsWith('http://')) {
+    shell.openExternal(url);
+  }
+
+  return { action: 'deny' };
+
+});
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (url !== mainWindow.webContents.getURL() && !url.startsWith('file://')) event.preventDefault();
   });
