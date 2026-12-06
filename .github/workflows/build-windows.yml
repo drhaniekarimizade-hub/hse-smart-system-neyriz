@@ -22,7 +22,7 @@ jobs:
       - name: Install build dependencies
         run: npm install --no-audit --no-fund
       - name: Build installer and portable EXE
-        run: npm run dist
+        run: npm run dist -- --publish never
       - name: Upload Windows EXE files
         uses: actions/upload-artifact@v4
         with:
