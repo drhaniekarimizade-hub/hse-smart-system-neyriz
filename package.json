@@ -41,7 +41,7 @@
           ]
         }
       ],
-      "artifactName": "HSE-Smart-System-Neyriz-${version}-${target}.${ext}"
+      "artifactName":"HSE-Smart-System-Neyriz-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
