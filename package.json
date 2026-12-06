@@ -13,7 +13,11 @@
     "electron": "35.2.1",
     "electron-builder": "26.0.12"
   },
-  "build": {
+  "build":"publish": [
+  {
+    "provider": "github"
+  }
+]
     "appId": "ir.neyriz.hse.smartsystem",
     "productName": "HSE Smart System Neyriz",
     "directories": {
